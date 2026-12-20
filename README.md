@@ -2,6 +2,8 @@
 
 Plan the next color of a room: upload a photo, mark the walls, and paint them in any color with the light and shadows kept, so you can see it on your own wall before you buy the paint.
 
+**[Try it live](https://paint-it.paint-it.workers.dev/)**
+
 <img src="docs/screenshot-living-room.png" alt="Paint It showing a room painted in Slate Harbor, with recommended colors below" width="320">
 <img src="docs/screenshot-hallway.png" alt="Paint It showing a hallway painted in Regent Blue" width="320">
 
@@ -15,7 +17,7 @@ It's for anyone about to paint a room, like a renter touching up walls before mo
 
 ## What it does
 
-- Upload or snap a photo and pick the room type
+- Upload or snap a photo and pick the room type: kitchen, bathroom, living room, bedroom or hallway
 - Tap a wall to mark it, and fix the edges with an Add and Erase brush, with undo and redo
 - Repaint the walls while keeping the photo's light and shadows, and flip between Before and After
 - Choose from 16 recommended colors per room type, each with a reason, or any color from a color wheel
