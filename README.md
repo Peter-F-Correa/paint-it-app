@@ -2,7 +2,7 @@
 
 Plan the next color of a room: upload a photo, mark the walls, and paint them in any color with the light and shadows kept, so you can see it on your own wall before you buy the paint.
 
-<img src="docs/screenshot.png" alt="Paint It showing a room painted in Slate Harbor, with recommended colors below" width="320">
+<img src="docs/screenshot-living-room.png" alt="Paint It showing a room painted in Slate Harbor, with recommended colors below" width="320">
 <img src="docs/screenshot-hallway.png" alt="Paint It showing a hallway painted in Regent Blue" width="320">
 
 *Wall edges in these screenshots were tidied by hand. In the app, tap to mark a wall, then fix edges with the brush.*
