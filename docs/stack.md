@@ -1,7 +1,7 @@
 # Stack: Paint It
 
 - Presentation: React, with Tailwind and shadcn, following DESIGN.md
-- Logic: JavaScript, running in the browser
+- Logic: TypeScript, running in the browser
 - Data: the browser's storage (your rooms with their photo and marked walls, saved colors with their numbers, recently viewed colors)
 - Build: Vite
 - Save: git, backed up on GitHub

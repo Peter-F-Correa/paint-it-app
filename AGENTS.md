@@ -7,6 +7,7 @@ Plan the next color of a room: upload a photo, mark the walls, and paint them in
 - Run checks: `npm test`
 - Browser checks (phone + laptop screenshots into `.shots/`): `npx playwright test`
 - Live at: https://paint-it.paint-it.workers.dev (Cloudflare Workers, config in `wrangler.jsonc`)
+- Analytics is added to the built app only when `CF_ANALYTICS_TOKEN` is set in `.env.local` (kept out of git). Without it, the build has no analytics.
 - Ship updates as a candidate first: `npx wrangler versions upload`, check its preview link, then `npx wrangler versions deploy`. Never `npx wrangler deploy` straight to live.
 
 ## Key docs (read before building)

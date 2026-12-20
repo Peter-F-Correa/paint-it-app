@@ -1,6 +1,8 @@
 {
   "name": "paint-it",
   "private": true,
+  "description": "Try paint colors on photos of your own rooms before you buy the paint.",
+  "license": "MIT",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
