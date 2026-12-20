@@ -349,7 +349,7 @@ for (const w of widths) {
     await page.screenshot({ path: `.shots/slice5-upload-add-${w.name}.png`, fullPage: true })
     await page.getByRole("button", { name: "Tap", exact: true }).click()
 
-    await page.locator("input[type=file]").setInputFiles("docs/references/entryway.png")
+    await page.locator("input[type=file]").setInputFiles("docs/references/hallway.png")
     await expect(done).toBeDisabled()
     await expect(page.locator("canvas")).toBeVisible()
     const second = (await page.locator("canvas").boundingBox())!
