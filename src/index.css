@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Paint It look, from DESIGN.md */
+:root {
+  --pi-background: #ffffff;
+  --pi-ink: #1e2a36;
+  --pi-muted: #6b7a89;
+  --pi-line: #d9dee4;
+  --pi-primary: #2f6fd6;
+  --pi-surface-tint: #f3f6fb;
+  --pi-toggle-track: #eef3fc;
+
+  /* shadcn theme variables mapped to the Paint It palette */
+  --background: var(--pi-background);
+  --foreground: var(--pi-ink);
+  --card: var(--pi-background);
+  --card-foreground: var(--pi-ink);
+  --popover: var(--pi-background);
+  --popover-foreground: var(--pi-ink);
+  --primary: var(--pi-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--pi-toggle-track);
+  --secondary-foreground: var(--pi-ink);
+  --muted: var(--pi-surface-tint);
+  --muted-foreground: var(--pi-muted);
+  --accent: var(--pi-surface-tint);
+  --accent-foreground: var(--pi-ink);
+  --destructive: #c8372d;
+  --border: var(--pi-line);
+  --input: var(--pi-line);
+  --ring: var(--pi-primary);
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--pi-ink);
+  --color-line: var(--pi-line);
+  --color-surface-tint: var(--pi-surface-tint);
+  --color-toggle-track: var(--pi-toggle-track);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  --font-sans: -apple-system, "SF Pro Display", "SF Pro Text", Inter, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --spacing-page: 28px;
+  --spacing-section: 20px;
+  --spacing-tight: 6px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .pi-logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .pi-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pi-muted);
+  }
+  .pi-button {
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pi-button:disabled {
+    cursor: not-allowed;
+  }
+  .pi-primary {
+    background: var(--pi-primary);
+    color: #ffffff;
+    padding: 10px 20px;
+  }
+  .pi-primary:disabled {
+    background: var(--pi-background);
+    box-shadow: inset 0 0 0 1px var(--pi-line);
+    color: var(--pi-muted);
+  }
+  .pi-frame {
+    background: #ffffff;
+    padding: 16px 16px 46px;
+    box-shadow: 0 1px 0 #e4e1dc, 0 10px 28px rgba(0, 0, 0, 0.09);
+  }
+}
+
+/* Edit walls and Full screen, in the frame's white bottom strip. */
+@layer components {
+  .pi-links {
+    position: absolute;
+    right: 16px;
+    bottom: 0;
+    left: 16px;
+    display: flex;
+    height: 46px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .pi-links button {
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 10px 0;
+  }
+  .pi-links.pi-shown,
+  .pi-links:has(:focus-visible) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (hover: hover) {
+    .pi-frame:hover .pi-links {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  .pi-slider {
+    appearance: none;
+    height: 24px;
+    background: linear-gradient(var(--pi-line), var(--pi-line)) center / 100% 2px no-repeat;
+    cursor: pointer;
+  }
+  .pi-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--pi-primary);
+  }
+  .pi-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 0;
+    background: var(--pi-primary);
+  }
+}
+
+/* Paint It is upright only on phones. Laptops and tablets are unaffected. */
+@layer components {
+  .pi-upright {
+    display: none;
+  }
+  @media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+    /* An open keyboard can squash the screen, which isn't the same as turning the phone. */
+    body:not(:has(input:focus)) .pi-upright {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 28px;
+      text-align: center;
+      background: var(--pi-background);
+      touch-action: none;
+    }
+  }
+}
+
+/* The color bar and wheel are tools, so they're the only gradients in the app. */
+@layer components {
+  .pi-rainbow {
+    background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+  .pi-wheel {
+    background: radial-gradient(circle closest-side, #fff, rgb(255 255 255 / 0)), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+  .pi-knob {
+    position: absolute;
+    translate: -50% -50%;
+    pointer-events: none;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--pi-ink);
+  }
+}
+
+/* The photo stuck at the top while picking: nothing peeks out beside it. */
+.pi-frame.pi-stuck {
+  padding-bottom: 16px;
+  box-shadow: -8px 0 0 #fff, 8px 0 0 #fff, 0 1px 0 #e4e1dc, 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+/* With the keyboard up there's no room for it to stay stuck. */
+main:has([aria-label="Color picker"] input:focus) .pi-stuck {
+  position: relative;
+}
+
+/* The screen is lined up by hand when the color picker is open, so the browser shouldn't also shift it. */
+html,
+body {
+  overflow-anchor: none;
+}
+
+@layer components {
+  .pi-remove {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  .pi-remove.pi-shown,
+  .pi-remove:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (hover: hover) {
+    .pi-holdable:hover .pi-remove {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}

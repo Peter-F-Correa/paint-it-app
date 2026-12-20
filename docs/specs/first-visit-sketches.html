@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First visit sketches</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A36;--muted:#6B7A89;--line:#D9DEE4;--primary:#2F6FD6;--tint:#F3F6FB}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.5 -apple-system,"SF Pro Text",Inter,sans-serif;padding:28px 16px}
+h1{font-size:22px;margin:0 0 4px}.lead{color:var(--muted);margin:0 0 24px}
+.grid{display:flex;flex-wrap:wrap;gap:28px}
+.opt{flex:1 1 280px;max-width:340px}
+.lab{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h2{font-size:16px;margin:2px 0 4px}.note{margin:0 0 12px;min-height:60px}
+.phone{border:1px solid var(--line);padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.dd{border:1px solid var(--line);padding:3px 8px;font-size:12px}
+.frame{padding:10px 10px 30px;box-shadow:0 6px 24px rgba(30,42,54,.15);background:#fff}
+.ph{aspect-ratio:4/3;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);text-align:center;padding:10px}
+.btn{background:var(--primary);color:#fff;font-weight:600;padding:8px 14px;border:0;font-size:12px}
+.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary);font-weight:600;padding:7px 14px;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border:1px solid var(--line);padding:4px 8px;font-size:12px;color:var(--ink)}.chip.on{border-color:var(--primary);color:var(--primary)}
+.room{aspect-ratio:4/3;position:relative;overflow:hidden;background:#e9e4dc}
+.w{position:absolute;inset:0 0 28% 0;background:#A7B8C2}.floor{position:absolute;left:0;right:0;bottom:0;height:28%;background:#b58c64}
+.win{position:absolute;left:58%;top:14%;width:22%;height:36%;background:#dfeefa;border:4px solid #f4f1ea}
+.faint{height:10px;background:var(--tint);margin-top:10px}.faint.s{width:60%}
+.below{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag{font-size:11px;color:var(--muted);margin-top:6px}
+</style></head><body>
+<h1>First visit: three rough sketches</h1>
+<p class="lead">What you see the very first time, before you have any rooms.</p>
+<div class="grid">
+
+<div class="opt"><div class="lab">Option A</div><h2>One button in the empty frame</h2>
+<p class="note">One move: add a photo. You pick the room type afterwards, in the Mark your walls step. Everything else on the page waits until there's a room.</p>
+<div class="phone"><div class="top"><div class="logo">Paint It</div><div class="dd">Living room ▾</div></div>
+<div class="frame"><div class="ph"><div>Add a photo of the room you want to paint</div><button class="btn">Upload or take a photo</button></div></div>
+<div class="faint"></div><div class="faint s"></div></div></div>
+
+<div class="opt"><div class="lab">Option B</div><h2>Pick the room, then the photo</h2>
+<p class="note">Two small steps inside the frame: tap which room it is, then add the photo. The recommended colors are ready the moment the photo lands.</p>
+<div class="phone"><div class="top"><div class="logo">Paint It</div><div class="dd">Choose room ▾</div></div>
+<div class="frame"><div class="ph"><div><strong style="color:var(--ink)">1.</strong> Which room are you painting?</div>
+<div class="chips"><span class="chip">Kitchen</span><span class="chip">Bathroom</span><span class="chip on">Living room</span><span class="chip">Bedroom</span><span class="chip">Hallway</span></div>
+<div><strong style="color:var(--ink)">2.</strong></div><button class="btn">Upload or take a photo</button></div></div>
+<div class="faint"></div><div class="faint s"></div></div></div>
+
+<div class="opt"><div class="lab">Option C</div><h2>Start on a sample room</h2>
+<p class="note">A built-in sample living room is already marked and painted, so you can play with colors straight away. One button swaps in your own photo.</p>
+<div class="phone"><div class="top"><div class="logo">Paint It</div><div class="dd">Living room ▾</div></div>
+<div class="frame"><div class="room"><div class="w"></div><div class="win"></div><div class="floor"></div></div></div>
+<div class="tag">Sample room</div>
+<div class="below"><span style="font-weight:700">Harbor Fog</span><button class="btn">Try it on your room</button></div>
+<div class="faint"></div><div class="faint s"></div></div></div>
+
+</div></body></html>

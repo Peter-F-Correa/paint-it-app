@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark your walls sketch</title>
+<style>
+:root{--ink:#1E2A36;--muted:#6B7A89;--line:#D9DEE4;--primary:#2F6FD6;--tint:#F3F6FB}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,'SF Pro Text',Inter,sans-serif;padding:28px 16px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 24px}
+.row{display:flex;gap:32px;flex-wrap:wrap}
+.card{width:360px;max-width:100%}
+.cap{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.dd{border:1px solid var(--line);font-size:12px;padding:5px 10px}
+.step{font-size:16px;font-weight:700;margin:0 0 8px}
+.frame{background:#fff;padding:12px 12px 36px;box-shadow:0 6px 18px rgba(30,42,54,.15);position:relative}
+.frame svg{display:block;width:100%}
+.strip{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;font-size:12px}
+.strip a{color:var(--ink);text-decoration:underline}
+.tools{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:12px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--primary)}
+.seg span{padding:6px 10px}
+.seg .on{background:var(--primary);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ink)}
+.size{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.size i{display:block;width:70px;height:2px;background:var(--line);position:relative}
+.size i:after{content:"";position:absolute;left:30px;top:-5px;width:12px;height:12px;background:var(--primary)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.del{font-size:12px;color:var(--ink);text-decoration:underline}
+.primary{background:var(--primary);color:#fff;border:0;padding:8px 18px;font-weight:600;font-size:13px}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.dim{position:relative}
+.dim:after{content:"";position:absolute;inset:0;background:rgba(30,42,54,.35)}
+.modal{position:absolute;z-index:2;left:30px;right:30px;top:120px;background:#fff;padding:18px;border:1px solid var(--line)}
+.modal p{font-size:13px;margin:0 0 14px;line-height:1.5}
+.modal .acts{display:flex;justify-content:flex-end;gap:8px}
+.danger{background:#fff;border:1px solid var(--ink);padding:7px 14px;font-weight:600;font-size:12px}
+</style></head><body>
+<h1>Mark your walls: rough sketch</h1>
+<p class="sub">Rough only. Shows where Undo, Redo, Delete room, Cancel and Done sit, the confirm, and the frame strip on the Home screen.</p>
+
+<div class="row">
+
+<div class="card">
+<div class="cap">1. Mark your walls</div>
+<div class="top"><div class="logo">Paint It</div><div class="dd">Living room ▾</div></div>
+<p class="step">Mark your walls</p>
+<div class="frame">
+<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#e9e3d8"/><rect x="0" y="0" width="300" height="14" fill="#f4f1ea"/><rect x="0" y="14" width="300" height="134" fill="#9fc3f5" opacity=".75"/><rect x="40" y="40" width="70" height="70" fill="#dfe9f2" stroke="#fff" stroke-width="4"/><rect x="0" y="148" width="300" height="10" fill="#f4f1ea"/><rect x="0" y="158" width="300" height="42" fill="#b89c7a"/><rect x="160" y="110" width="110" height="55" fill="#7d6b5a"/></svg>
+</div>
+<div class="tools">
+<div class="seg"><span class="on">Add</span><span>Erase</span></div>
+<div class="size">Size <i></i></div>
+<button class="btn">↶ Undo</button><button class="btn">↷ Redo</button>
+</div>
+<div class="foot">
+<a class="del" href="#">Delete room</a>
+<div style="display:flex;gap:8px"><button class="btn">Cancel</button><button class="primary">Done</button></div>
+</div>
+<p class="note">Light blue = marked walls (only during this step). Delete room sits on the left, away from Done. Cancel from Edit walls keeps your old walls; from a new photo, it drops the photo.</p>
+</div>
+
+<div class="card">
+<div class="cap">2. After tapping Delete room</div>
+<div class="dim" style="position:relative">
+<div class="top"><div class="logo">Paint It</div><div class="dd">Living room ▾</div></div>
+<p class="step">Mark your walls</p>
+<div class="frame"><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#e9e3d8"/><rect x="0" y="14" width="300" height="134" fill="#9fc3f5" opacity=".75"/><rect x="0" y="158" width="300" height="42" fill="#b89c7a"/><rect x="160" y="110" width="110" height="55" fill="#7d6b5a"/></svg></div>
+<div class="foot"><a class="del">Delete room</a><div style="display:flex;gap:8px"><button class="btn">Cancel</button><button class="primary">Done</button></div></div>
+</div>
+<div class="modal">
+<p><b>Delete this room?</b><br>The photo and its marked walls will be gone. Your saved and recently viewed colors stay.</p>
+<div class="acts"><button class="btn">Keep it</button><button class="danger">Delete</button></div>
+</div>
+<p class="note">Same confirm as the × in Change photo's room list.</p>
+</div>
+
+<div class="card">
+<div class="cap">3. Home screen frame strip</div>
+<div class="top"><div class="logo">Paint It</div><div class="dd">Living room ▾</div></div>
+<div class="frame">
+<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#e9e3d8"/><rect x="0" y="14" width="300" height="134" fill="#7d9b6e"/><rect x="40" y="40" width="70" height="70" fill="#dfe9f2" stroke="#fff" stroke-width="4"/><rect x="0" y="158" width="300" height="42" fill="#b89c7a"/><rect x="160" y="110" width="110" height="55" fill="#7d6b5a"/></svg>
+<div class="strip"><a href="#">Edit walls</a><a href="#">Full screen</a></div>
+</div>
+<p class="note">Only Edit walls and Full screen in the white strip, showing on mouse-over (or a few seconds after a tap on a phone). No Delete room here.</p>
+</div>
+
+</div>
+</body></html>
